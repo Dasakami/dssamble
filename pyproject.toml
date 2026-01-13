@@ -1,15 +1,84 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=65.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "dssamble"
 version = "0.1.0"
-description = "CLI инструмент для генерации структуры проектов"
-authors = [{ name = "Dan" }]
+description = "⚡ Мощный CLI инструмент для генерации структуры проектов"
+authors = [
+    { name = "Dan", email = "dan@example.com" }
+]
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.10"
-dependencies = ["click"]
+keywords = [
+    "cli",
+    "project-generator",
+    "fastapi",
+    "scaffold",
+    "boilerplate",
+    "template",
+    "project-structure"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Dasakami/dssamble"
+Documentation = "https://github.com/Dasakami/dssamble#readme"
+Repository = "https://github.com/Dasakami/dssamble"
+"Bug Tracker" = "https://github.com/Dasakami/dssamble/issues"
 
 [project.scripts]
 dssamble = "dssamble.cli:cli"
+
+[tool.setuptools]
+packages = ["dssamble", "dssamble.commands", "dssamble.security"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=dssamble --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
