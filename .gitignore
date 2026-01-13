@@ -1,2 +1,3 @@
 __pycache__/
-.dssamble.egg-info/
+dssamble.egg-info
+dist
